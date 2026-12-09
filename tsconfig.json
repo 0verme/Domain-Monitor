@@ -19,5 +19,11 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "prototype", "custom-worker.ts", "open-next.config.ts"]
+  "exclude": [
+    "node_modules",
+    "prototype",
+    "custom-worker.ts",
+    "custom-worker.test.ts",
+    "open-next.config.ts"
+  ]
 }

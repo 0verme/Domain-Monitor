@@ -11,7 +11,7 @@
  * a real D1 binding (prepare/batch/exec).
  */
 
-export interface D1ResultLike {
+export interface D1ResultLike<T = unknown> {
   success: boolean;
   meta: {
     /** Rows changed by the statement (D1 shape — NOT `.changes`). */
@@ -20,7 +20,7 @@ export interface D1ResultLike {
     last_row_id: number;
     [key: string]: unknown;
   };
-  results?: unknown[];
+  results: T[];
 }
 
 export interface D1PreparedStatementLike {
@@ -32,6 +32,6 @@ export interface D1PreparedStatementLike {
 
 export interface D1BindingLike {
   prepare(sql: string): D1PreparedStatementLike;
-  batch<T = unknown>(statements: D1PreparedStatementLike[]): Promise<T[]>;
-  exec(sql: string): Promise<D1ResultLike>;
+  batch<T = unknown>(statements: D1PreparedStatementLike[]): Promise<D1ResultLike<T>[]>;
+  exec(sql: string): Promise<{ count: number; duration: number }>;
 }

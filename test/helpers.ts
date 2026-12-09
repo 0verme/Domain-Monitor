@@ -7,9 +7,8 @@ import path from "node:path";
 import Database from "better-sqlite3";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 import { schema } from "@/db/schema";
-import type { DnsDb } from "@/lib/dns/repository";
 
-export function createTestDb(): DnsDb {
+export function createTestDb() {
   const sqlite = new Database(":memory:");
 
   const migrationsDir = path.join(process.cwd(), "src/db/migrations");
