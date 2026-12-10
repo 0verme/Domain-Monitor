@@ -32,8 +32,9 @@ async function scheduled(
   env: Env,
   ctx: ExecutionContext,
 ): Promise<void> {
-  const repo = await getRepository({ d1: env.DB });
-  await runOnce({ repo, senders: (type) => createSender(repo, env) });
+  const { DB, ...senderEnv } = env;
+  const repo = await getRepository({ d1: DB });
+  await runOnce({ repo, senders: (type) => createSender(type, repo, senderEnv) });
 }
 
 export default {
